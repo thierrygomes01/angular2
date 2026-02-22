@@ -1,0 +1,90 @@
+<div class="page">
+    <div class="layout">
+
+        <aside class="sidebar">
+            <h1>TaskCheck</h1>
+
+            <p class="cat-title">CATEGORIAS</p>
+
+            <ul class="category-list">
+                <li *ngFor="let category of categories" (click)="selectCategory(category)"
+                    [class.active]="category === selectedCategory">
+                    {{ category.name }}
+                    <button class="delete" (click)="deleteCategory(category); $event.stopPropagation()">
+                        ✕
+                    </button>
+                </li>
+            </ul>
+
+            <div class="new-category">
+                <input type="text" placeholder="Nova categoria" [(ngModel)]="newCategoryName" />
+                <button (click)="addCategory()">Adicionar</button>
+            </div>
+        </aside>
+
+        <section class="content">
+
+            <header>
+                <div class="progress">
+                    <h2>
+                        {{ selectedCategory ? selectedCategory.name : 'Progresso' }}
+                    </h2>
+                    <span *ngIf="selectedCategory">
+                        {{ getProgress() }}%
+                    </span>
+                </div>
+            </header>
+
+            <div class="quick-task" *ngIf="selectedCategory">
+                <input type="text" placeholder="Adicionar tarefa..." [(ngModel)]="newTaskTitle"
+                    (keyup.enter)="addTask()" />
+                <button (click)="addTask()">+</button>
+            </div>
+
+            <div class="tasks">
+                <ng-container *ngIf="selectedCategory; else emptyState">
+
+                    <div class="task-card" *ngFor="let task of selectedCategory.tasks" [class.completed]="task.done">
+
+                        <div class="task-header">
+                            <label>
+                                <input type="checkbox" [(ngModel)]="task.done" (change)="toggleTask(task)" />
+                                <span>{{ task.title }}</span>
+                            </label>
+
+                            <div class="task-actions">
+                                <span class="status" *ngIf="task.done">
+                                    ✔ Concluída
+                                </span>
+
+                                <button class="delete-task" (click)="deleteTask(task)">
+                                    ✕
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="bar"></div>
+
+                        <ul class="checklist">
+                            <li *ngFor="let item of task.checklist">
+                                <input type="checkbox" [(ngModel)]="item.done" (change)="updateTaskStatus(task)" />
+                                <span [class.done]="item.done">
+                                    {{ item.text }}
+                                </span>
+                            </li>
+                        </ul>
+
+                        <input class="check-input" placeholder="+ Adicionar checklist" #checkInput
+                            (keyup.enter)="addChecklistItem(task, checkInput)" />
+                    </div>
+
+                </ng-container>
+
+                <ng-template #emptyState>
+                    <p class="empty">Selecione uma categoria</p>
+                </ng-template>
+            </div>
+
+        </section>
+    </div>
+</div>

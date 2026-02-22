@@ -1,0 +1,272 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  background: var(--Fundo-Principal);
+  color: var(--Texto-Principal);
+}
+
+.layout {
+  width: 70%;
+  display: flex;
+}
+
+.sidebar {
+  width: 280px;
+  padding: 20px;
+  background: var(--Superfícies);
+}
+
+.cat-title {
+  font-size: 12px;
+  color: var(--Texto-Secundario);
+  margin: 20px 0 10px;
+}
+
+.category-list {
+  list-style: none;
+  padding: 0;
+}
+
+.category-list li {
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.category-list li.active,
+.category-list li:hover {
+  background: #334155;
+}
+
+.delete {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--Superfícies);
+  color: var(--Texto-Principal);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: .2s ease-in-out;
+}
+
+.delete:hover {
+  background: var(--Perigo);
+}
+
+.new-category input {
+  width: 100%;
+  padding: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 15px;
+  background: transparent;
+  border: none;
+  color: var(--Texto-Principal);
+  outline: none;
+}
+
+.new-category button {
+  width: 100%;
+  height: 40px;
+  color: var(--Texto-Principal);
+  font-size: 15px;
+  font-weight: 900;
+  margin-top: 8px;
+  padding: 8px;
+  background: var(--Bordas-e-fundo);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: .2s ease-in-out;
+}
+
+.new-category button:hover {
+  background: var(--Destaque-Prim-escuro);
+}
+
+.content {
+  flex: 1;
+  padding: 20px;
+}
+
+header {
+  background: var(--Superfícies);
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.progress {
+  display: flex;
+  justify-content: space-between;
+}
+
+.quick-task {
+  display: flex;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.quick-task input {
+  width: 100%;
+  height: 25px;
+  padding: 10px;
+  background: transparent;
+  border: 1px solid var(--Bordas-e-fundo);
+  border-radius: 10px;
+  color: var(--Texto-Principal);
+  outline: none;
+}
+
+.quick-task button {
+  width: 50px;
+  height: 35px;
+  border-radius: 10px;
+  border: none;
+  padding: 0 16px;
+  cursor: pointer;
+  position: absolute;
+  right: 15.9%;
+  top: 10.9%;
+  transition: .2s ease-in-out;
+}
+
+.quick-task button:hover {
+  background: var(--Destaque-Prim-escuro);
+}
+
+.tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.task-card {
+  background: var(--Superfícies);
+  border-radius: 14px;
+  border-left: 4px solid transparent;
+}
+
+.task-card.completed {
+  border-left: 4px solid var(--Sucesso);
+  background: #052e16;
+}
+
+.task-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.delete-task {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  background: #334155;
+  color: var(--Texto-Principal);
+  cursor: pointer;
+  transition: .2s ease-in-out;
+}
+
+.delete-task:hover {
+  background: var(--Perigo);
+}
+
+.task-header {
+  width: 99%;
+  height: 60px;
+  padding-left: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.task-header label {
+  font-size: 20px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.status {
+  color: var(--Sucesso);
+  font-size: 12px;
+}
+
+.checklist {
+  list-style: none;
+  padding: 0 15px 15px;
+}
+
+.checklist li {
+  display: flex;
+  gap: 8px;
+  margin: 6px 0;
+}
+
+.bar {
+  width: 100%;
+  height: 1px;
+  background: var(--Bordas-e-fundo);
+}
+
+.check-input {
+  width: 100%;
+  padding: 8px;
+  margin-top: 8px;
+  background: transparent;
+  border: none;
+  color: var(--Texto-Principal);
+  outline: none;
+}
+
+.done {
+  text-decoration: line-through;
+  color: var(--Texto-Sec-Escuro);
+}
+
+.empty {
+  color: var(--Texto-Sec-Escuro);
+}
+
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--Texto-Sec-Escuro);
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+input[type="checkbox"]:hover {
+  border-color: var(--Destaque-Primario);
+}
+
+input[type="checkbox"]:checked {
+  background-color: var(--Sucesso);
+  border-color: var(--Sucesso);
+}
+
+input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  width: 5px;
+  height: 9px;
+  border: solid var(--Fundo-Principal);
+  border-width: 0 2px 2px 0;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -60%) rotate(45deg);
+}
